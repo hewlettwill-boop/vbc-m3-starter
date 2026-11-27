@@ -1,8 +1,4 @@
-import {
-  loadSeedRequests,
-  sortNewestFirst,
-  toCsvField,
-} from "../../../lib/requests";
+import { listRequests, toCsvField } from "../../../lib/requests";
 
 const COLUMNS = [
   "id",
@@ -24,7 +20,7 @@ function safeCell(value) {
 
 export async function GET() {
   try {
-    const requests = sortNewestFirst(await loadSeedRequests());
+    const requests = await listRequests();
     const lines = [
       COLUMNS.join(","),
       ...requests.map((r) => COLUMNS.map((column) => safeCell(r[column])).join(",")),

@@ -1,4 +1,4 @@
-import { loadSeedRequests } from "../../../lib/requests";
+import { listRequests } from "../../../lib/requests";
 
 // "YYYY-MM" in UTC, so a request's month doesn't shift with the server's timezone.
 function monthKey(date) {
@@ -7,7 +7,7 @@ function monthKey(date) {
 
 export async function GET() {
   try {
-    const requests = await loadSeedRequests();
+    const requests = await listRequests();
     const open = requests.filter((r) => r.status !== "Complete");
 
     // "This month" means the month of the most recent request in the data,

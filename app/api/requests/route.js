@@ -1,8 +1,4 @@
-import {
-  addSeedRequest,
-  loadSeedRequests,
-  sortNewestFirst,
-} from "../../../lib/requests";
+import { addRequest, listRequests } from "../../../lib/requests";
 
 const LOCATIONS = ["Minneapolis", "Chicago", "Denver", "Austin"];
 const PRIORITIES = ["Low", "Medium", "High", "Urgent"];
@@ -50,7 +46,7 @@ function validateNewRequest(body) {
 
 export async function GET() {
   try {
-    const requests = sortNewestFirst(await loadSeedRequests());
+    const requests = await listRequests();
     return Response.json({ requests }, { status: 200 });
   } catch (error) {
     console.error("GET /api/requests failed:", error);
@@ -85,7 +81,7 @@ export async function POST(request) {
   }
 
   try {
-    const saved = await addSeedRequest(fields);
+    const saved = await addRequest(fields);
     return Response.json({ request: saved }, { status: 201 });
   } catch (error) {
     console.error("POST /api/requests failed:", error);
